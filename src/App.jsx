@@ -16,7 +16,7 @@ import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'rec
 import './App.css';
 
 // Components for different views
-const HomeView = () => (
+const HomeView = ({ setActiveTab }) => (
   <div className="page-container">
     <div className="page-header">
       <h1 className="page-title text-gradient">Welcome to Cortex AI</h1>
@@ -41,9 +41,12 @@ const HomeView = () => (
       </div>
     </div>
 
-    <div style={{ marginTop: '40px' }}>
-      <button className="btn btn-primary">
-        <Zap size={18} /> Get Started Now
+    <div style={{ marginTop: '40px', display: 'flex', gap: '16px' }}>
+      <button className="btn btn-primary" onClick={() => setActiveTab('knowledge')}>
+        <Zap size={18} /> Upload Knowledge
+      </button>
+      <button className="btn" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }} onClick={() => setActiveTab('chat')}>
+        <MessageSquare size={18} /> Start Chatting
       </button>
     </div>
   </div>
@@ -59,7 +62,7 @@ const dashboardData = [
   { name: 'Sun', queries: 160 },
 ];
 
-const DashboardView = () => (
+const DashboardView = ({ recentFiles }) => (
   <div className="page-container">
     <div className="page-header">
       <h1 className="page-title">Dashboard</h1>
@@ -111,16 +114,22 @@ const DashboardView = () => (
       <div className="card glass-panel">
         <h3 className="card-title">Recent Files</h3>
         <ul style={{ listStyle: 'none', padding: 0, marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <li style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>Plan.pdf</li>
-          <li style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>Architecture.md</li>
-          <li style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>Notes.txt</li>
+          {recentFiles.length === 0 ? (
+            <li style={{ padding: '12px', color: 'var(--text-secondary)' }}>No files uploaded yet.</li>
+          ) : (
+            recentFiles.map((filename, index) => (
+              <li key={index} style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>
+                {filename}
+              </li>
+            ))
+          )}
         </ul>
       </div>
     </div>
   </div>
 );
 
-const KnowledgeView = () => {
+const KnowledgeView = ({ recentFiles, setRecentFiles }) => {
   const [uploadStatus, setUploadStatus] = useState('');
 
   const handleFileUpload = async (e) => {
@@ -140,6 +149,8 @@ const KnowledgeView = () => {
       const data = await res.json();
       if (data.status === 'success') {
         setUploadStatus(`Success! Trained on ${data.chunks} chunks.`);
+        const newFiles = [file.name, ...recentFiles].slice(0, 3);
+        setRecentFiles(newFiles);
       } else {
         setUploadStatus('Failed to process document.');
       }
@@ -298,15 +309,16 @@ const SettingsView = () => (
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('home');
+  const [recentFiles, setRecentFiles] = useState(['Architecture.md', 'Notes.txt']);
 
   const renderContent = () => {
     switch (activeTab) {
-      case 'home': return <HomeView />;
-      case 'dashboard': return <DashboardView />;
-      case 'knowledge': return <KnowledgeView />;
+      case 'home': return <HomeView setActiveTab={setActiveTab} />;
+      case 'dashboard': return <DashboardView recentFiles={recentFiles} />;
+      case 'knowledge': return <KnowledgeView recentFiles={recentFiles} setRecentFiles={setRecentFiles} />;
       case 'chat': return <ChatView />;
       case 'settings': return <SettingsView />;
-      default: return <HomeView />;
+      default: return <HomeView setActiveTab={setActiveTab} />;
     }
   };
 
