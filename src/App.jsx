@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
-import {
-  Home,
-  LayoutDashboard,
-  BookOpen,
-  MessageSquare,
+import { 
+  Home, 
+  LayoutDashboard, 
+  BookOpen, 
+  MessageSquare, 
   Settings,
   Send,
   Search,
   Sparkles,
   Zap,
   Globe,
-  Activity
+  Activity as ActivityIcon
 } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import './App.css';
 
 // Components for different views
@@ -29,7 +30,7 @@ const HomeView = () => (
         <p className="card-desc">Experience fluid animations with ambient neon lighting, tailored precisely for modern aesthetics and usability.</p>
       </div>
       <div className="card">
-        <div className="card-icon"><Activity /></div>
+        <div className="card-icon"><ActivityIcon /></div>
         <h3 className="card-title">Real-time Performance</h3>
         <p className="card-desc">Lightning-fast responses wrapped in a sleek glassmorphic container that keeps your workflow smooth.</p>
       </div>
@@ -47,6 +48,16 @@ const HomeView = () => (
     </div>
   </div>
 );
+
+const dashboardData = [
+  { name: 'Mon', queries: 20 },
+  { name: 'Tue', queries: 45 },
+  { name: 'Wed', queries: 30 },
+  { name: 'Thu', queries: 80 },
+  { name: 'Fri', queries: 55 },
+  { name: 'Sat', queries: 120 },
+  { name: 'Sun', queries: 160 },
+];
 
 const DashboardView = () => (
   <div className="page-container">
@@ -75,10 +86,26 @@ const DashboardView = () => (
     </div>
 
     <div className="card-grid">
-      <div className="card glass-panel" style={{ gridColumn: 'span 2', height: '300px' }}>
-        <h3 className="card-title">Activity Graph</h3>
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.5 }}>
-          [Interactive Chart Placeholder]
+      <div className="card glass-panel" style={{ gridColumn: 'span 2', height: '350px', display: 'flex', flexDirection: 'column' }}>
+        <h3 className="card-title" style={{ marginBottom: '20px' }}>Activity Graph</h3>
+        <div style={{ flex: 1, width: '100%', height: '100%' }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={dashboardData}>
+              <defs>
+                <linearGradient id="colorQueries" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="var(--brand-secondary)" stopOpacity={0.8}/>
+                  <stop offset="95%" stopColor="var(--brand-secondary)" stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <XAxis dataKey="name" stroke="var(--text-secondary)" tick={{fill: 'var(--text-secondary)'}} tickLine={false} axisLine={false} />
+              <YAxis stroke="var(--text-secondary)" tick={{fill: 'var(--text-secondary)'}} tickLine={false} axisLine={false} />
+              <Tooltip 
+                contentStyle={{ backgroundColor: 'rgba(20, 20, 20, 0.8)', border: '1px solid var(--panel-border)', borderRadius: '12px', backdropFilter: 'blur(10px)' }} 
+                itemStyle={{ color: 'var(--text-primary)' }}
+              />
+              <Area type="monotone" dataKey="queries" stroke="var(--brand-secondary)" strokeWidth={3} fillOpacity={1} fill="url(#colorQueries)" />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
       </div>
       <div className="card glass-panel">
