@@ -1,16 +1,51 @@
-# React + Vite
+# Cortex AI (MindTrace)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MindTrace is an AI Personal Knowledge Brain designed with a modern, ambient GenZ front-end. It allows users to upload documents (PDFs), parse them into vectors via a Python Fast API backend using HuggingFace and Chroma DB, and interactively query their knowledge base utilizing state-of-the-art LLMs.
 
-Currently, two official plugins are available:
+### Features
+- 🌟 Ambient Glowing UI with Glassmorphic Elements
+- 🚀 Lightning Fast Frontend built with React & Vite
+- 🧠 Document Ingestion (PDFs)
+- 💬 Chat Interface using `llama-3.1-8b-instant` via Groq
+- 🔍 Semantic Search Retrieval (RAG) Architecture built on FastAPI
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+**Frontend:** React, Vite, CSS Modules (Lucide Icons)
+**Backend:** Python, FastAPI, Langchain, ChromaDB, HuggingFace Sentence Transformers
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### How to Run Locally
 
-## Expanding the ESLint configuration
+1. **Clone the Repo**
+   ```bash
+   git clone https://github.com/your-username/CortexAI.git
+   cd CortexAI
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. **Frontend Setup**
+   ```bash
+   npm install
+   npm run dev
+   ```
+   *Frontend starts on `http://localhost:5173`*
+
+3. **Backend Setup**
+   Open a new terminal session in the project root:
+   ```bash
+   cd backend
+   python -m pip install -r requirements.txt
+   ```
+
+   **Environment Variables**:
+   Create a `.env` file in the root `CortexAI` directory to use the real AI:
+   ```
+   GROQ_API_KEY="your_actual_key_here"
+   ```
+   
+   **Run the Server**:
+   ```bash
+   # From the root directory:
+   python backend/main.py
+   ```
+   *Backend starts on `http://localhost:8000`*
